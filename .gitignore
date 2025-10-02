@@ -1,0 +1,22 @@
+node_modules
+.next
+
+*.html
+*.md
+*.txt
+
+
+dog.json
+ynet.json
+yoram.json
+audios.json
+sport.json
+page.json
+
+.env*
+
+
+# TEST
+app/test
+component/Test.tsx
+.clinic

@@ -1,0 +1,37 @@
+name: kuiz-day
+region: fra
+disable_edge_cache: true
+
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED
+
+domains:
+  - domain: kuiz.day
+    type: PRIMARY
+  - domain: api.kuiz.day
+    type: ALIAS
+
+features:
+  - buildpack-stack=ubuntu-22
+
+ingress:
+  rules:
+    - component:
+        name: web
+      match:
+        path:
+          prefix: /
+
+services:
+  - name: web
+    source_dir: /
+    dockerfile_path: /Dockerfile
+    github:
+      repo: kuiz-day/web
+      branch: main
+      deploy_on_push: true
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb-fixed
+    envs: []
